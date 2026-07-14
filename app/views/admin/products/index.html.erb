@@ -1,0 +1,40 @@
+﻿<% content_for :title, "Products | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">Inventory</p>
+    <h1>Products</h1>
+  </div>
+  <%= link_to "New Product", new_admin_product_path, class: "button" %>
+</div>
+
+<div class="admin-panel table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Published</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td><%= product.name %></td>
+          <td><%= product.category.name %></td>
+          <td><%= number_to_currency(product.price, unit: "NGN ", precision: 0) %></td>
+          <td><%= product.status.humanize %></td>
+          <td><%= product.published? ? "Yes" : "No" %></td>
+          <td class="toolbar">
+            <%= link_to "Edit", edit_admin_product_path(product), class: "button ghost" %>
+            <%= button_to "Mark Sold", mark_sold_admin_product_path(product), method: :patch, class: "button secondary" unless product.sold_out? %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

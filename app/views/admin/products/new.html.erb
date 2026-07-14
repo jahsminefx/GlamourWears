@@ -1,0 +1,12 @@
+﻿<% content_for :title, "New Product | Glamour Wears Admin" %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="eyebrow">Inventory</p>
+    <h1>New product</h1>
+  </div>
+  <%= link_to "Back to products", admin_products_path, class: "button ghost" %>
+</div>
+
+<%= render "form", product: @product %>
+

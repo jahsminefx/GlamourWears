@@ -1,0 +1,31 @@
+﻿<% content_for :title, "VIP Leads | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <h1>Glamour Wears Club leads</h1>
+</div>
+
+<%= form_with url: admin_vip_signups_path, method: :get, class: "toolbar" do |form| %>
+  <%= form.select :preferred_category, options_for_select(VipSignup::PREFERRED_CATEGORIES, params[:preferred_category]), include_blank: "All categories" %>
+  <%= form.submit "Filter" %>
+<% end %>
+
+<div class="admin-panel table-wrap">
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Phone</th><th>Email</th><th>Preferred</th><th>Code</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @vip_signups.each do |signup| %>
+        <tr>
+          <td><%= link_to signup.name, admin_vip_signup_path(signup) %></td>
+          <td><%= signup.phone %></td>
+          <td><%= signup.email %></td>
+          <td><%= signup.preferred_category %></td>
+          <td><%= signup.discount_code %></td>
+          <td><%= button_to "Delete", admin_vip_signup_path(signup), method: :delete, class: "button ghost" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

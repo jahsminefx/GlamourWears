@@ -1,0 +1,46 @@
+﻿<% content_for :title, "Order #{@order.order_number} | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">Order</p>
+    <h1><%= @order.order_number %></h1>
+  </div>
+  <%= link_to "Back", admin_orders_path, class: "button ghost" %>
+</div>
+
+<div class="grid two">
+  <div class="admin-panel">
+    <h2>Customer</h2>
+    <p><%= @order.customer_name %></p>
+    <p><%= @order.customer_email %></p>
+    <p><%= @order.customer_phone %></p>
+    <p><strong>Total:</strong> <%= number_to_currency(@order.total_amount, unit: "NGN ", precision: 0) %></p>
+    <% if @order.pickup_code.present? %>
+      <p><strong>Pickup code:</strong> <%= @order.pickup_code %></p>
+    <% end %>
+  </div>
+
+  <div class="admin-panel">
+    <h2>Update status</h2>
+    <%= form_with model: [:admin, @order], class: "form-stack" do |form| %>
+      <%= form.label :payment_status %>
+      <%= form.select :payment_status, Order.payment_statuses.keys.map { |key| [key.humanize, key] } %>
+
+      <%= form.label :order_status %>
+      <%= form.select :order_status, Order.order_statuses.keys.map { |key| [key.humanize, key] } %>
+
+      <%= form.submit "Update Order" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="admin-panel">
+  <h2>Items</h2>
+  <% @order.order_items.each do |item| %>
+    <div class="price-line">
+      <span><%= item.product_name %></span>
+      <strong><%= number_to_currency(item.product_price, unit: "NGN ", precision: 0) %></strong>
+    </div>
+  <% end %>
+</div>
+

@@ -1,0 +1,133 @@
+﻿<% content_for :title, "Store Settings | Glamour Wears Admin" %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="eyebrow">Configuration</p>
+    <h1>Store settings</h1>
+  </div>
+</div>
+
+<%= form_with model: @settings, url: admin_settings_path, class: "admin-form" do |form| %>
+  <% if @settings.errors.any? %>
+    <div class="form-errors" role="alert">
+      <strong><%= pluralize(@settings.errors.count, "issue") %> needs your attention</strong>
+      <ul>
+        <% @settings.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="admin-form-layout">
+    <div class="admin-form-main">
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Storefront</p>
+          <h2>Identity and contact</h2>
+        </div>
+
+        <div class="admin-field-grid">
+          <div class="field-group">
+            <%= form.label :store_name, "Store name" %>
+            <%= form.text_field :store_name, required: true %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :phone, "Phone" %>
+            <%= form.text_field :phone %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :whatsapp, "WhatsApp" %>
+            <%= form.text_field :whatsapp %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :google_maps_link, "Google Maps link" %>
+            <%= form.url_field :google_maps_link %>
+          </div>
+
+          <div class="field-group wide">
+            <%= form.label :address, "Store address" %>
+            <%= form.text_area :address %>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Operations</p>
+          <h2>Pickup and delivery</h2>
+        </div>
+
+        <div class="admin-field-grid">
+          <div class="field-group wide">
+            <%= form.label :opening_hours, "Opening hours" %>
+            <%= form.text_area :opening_hours %>
+          </div>
+
+          <div class="field-group wide">
+            <%= form.label :pickup_instructions, "Pickup instructions" %>
+            <%= form.text_area :pickup_instructions %>
+          </div>
+
+          <div class="field-group wide">
+            <%= form.label :delivery_instructions, "Delivery instructions" %>
+            <%= form.text_area :delivery_instructions %>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="admin-form-aside">
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Social</p>
+          <h2>Public links</h2>
+        </div>
+
+        <div class="form-stack">
+          <div class="field-group">
+            <%= form.label :instagram_link, "Instagram link" %>
+            <%= form.url_field :instagram_link %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :tiktok_link, "TikTok link" %>
+            <%= form.url_field :tiktok_link %>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Tracking</p>
+          <h2>Analytics IDs</h2>
+        </div>
+
+        <div class="form-stack">
+          <div class="field-group">
+            <%= form.label :meta_pixel_id, "Meta Pixel ID" %>
+            <%= form.text_field :meta_pixel_id %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :tiktok_pixel_id, "TikTok Pixel ID" %>
+            <%= form.text_field :tiktok_pixel_id %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :google_analytics_id, "Google Analytics ID" %>
+            <%= form.text_field :google_analytics_id %>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="admin-form-actions">
+    <%= form.submit "Save settings" %>
+  </div>
+<% end %>
+

@@ -1,0 +1,50 @@
+﻿<% content_for :title, "Admin Dashboard | Glamour Wears" %>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow">Admin</p>
+    <h1>Dashboard</h1>
+  </div>
+  <%= link_to "Add Product", new_admin_product_path, class: "button" %>
+</div>
+
+<div class="admin-grid">
+  <div class="admin-panel"><strong>Total sales</strong><h2><%= number_to_currency(@total_sales, unit: "NGN ", precision: 0) %></h2></div>
+  <div class="admin-panel"><strong>Total orders</strong><h2><%= @total_orders %></h2></div>
+  <div class="admin-panel"><strong>Pending orders</strong><h2><%= @pending_orders %></h2></div>
+  <div class="admin-panel"><strong>Available products</strong><h2><%= @available_products %></h2></div>
+  <div class="admin-panel"><strong>Reserved products</strong><h2><%= @reserved_products %></h2></div>
+  <div class="admin-panel"><strong>Sold out products</strong><h2><%= @sold_out_products %></h2></div>
+  <div class="admin-panel"><strong>Pending pickups</strong><h2><%= @pending_pickups %></h2></div>
+  <div class="admin-panel"><strong>Pending deliveries</strong><h2><%= @pending_deliveries %></h2></div>
+  <div class="admin-panel"><strong>VIP signups</strong><h2><%= @vip_signups %></h2></div>
+</div>
+
+<div class="admin-panel">
+  <h2>Recent orders</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_orders.each do |order| %>
+          <tr>
+            <td><%= link_to order.order_number, admin_order_path(order) %></td>
+            <td><%= order.customer_name %></td>
+            <td><%= number_to_currency(order.total_amount, unit: "NGN ", precision: 0) %></td>
+            <td><%= order.payment_status.humanize %></td>
+            <td><%= order.order_status.humanize %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+

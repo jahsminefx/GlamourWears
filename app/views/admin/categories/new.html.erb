@@ -1,0 +1,12 @@
+﻿<% content_for :title, "New Category | Glamour Wears Admin" %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="eyebrow">Catalog</p>
+    <h1>New category</h1>
+  </div>
+  <%= link_to "Back to categories", admin_categories_path, class: "button ghost" %>
+</div>
+
+<%= render "form", category: @category %>
+

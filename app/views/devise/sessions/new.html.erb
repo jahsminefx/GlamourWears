@@ -1,0 +1,71 @@
+﻿<% content_for :title, "Sign in | Glamour Wears" %>
+<% content_for :body_class, "auth-page" %>
+
+<section class="auth-shell">
+  <aside class="auth-aside">
+    <%= link_to root_path, class: "brand-lockup auth-brand", aria: { label: "Glamour Wears home" } do %>
+      <span class="brand-mark">GW</span>
+      <span>
+        <strong>Glamour Wears</strong>
+        <small>Curated thrift fashion</small>
+      </span>
+    <% end %>
+
+    <p class="eyebrow">Account access</p>
+    <h1>Welcome back to Glamour Wears.</h1>
+    <p>Sign in to manage orders or open the staff dashboard. Shopping stays open even if you prefer to continue as a guest.</p>
+
+    <div class="auth-proof-grid" aria-label="Store benefits">
+      <div>
+        <strong>Guest-friendly</strong>
+        <span>Browse, reserve, and checkout without an account wall.</span>
+      </div>
+      <div>
+        <strong>One-of-one stock</strong>
+        <span>Each available piece shows clear status before checkout.</span>
+      </div>
+      <div>
+        <strong>Store support</strong>
+        <span>Pickup, delivery, and WhatsApp help stay easy to reach.</span>
+      </div>
+    </div>
+
+    <%= link_to "Shop without signing in", shop_path, class: "button secondary" %>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <p class="eyebrow">Secure sign in</p>
+        <h2>Enter your details</h2>
+        <p>Use the email and password connected to your Glamour Wears account.</p>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "form-stack auth-form" }) do |form| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="field-group">
+          <%= form.label :email, "Email address" %>
+          <%= form.email_field :email, autofocus: true, autocomplete: "email", required: true %>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :password, "Password" %>
+          <%= form.password_field :password, autocomplete: "current-password", required: true %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <label class="checkbox-line">
+            <%= form.check_box :remember_me %>
+            <span>Keep me signed in on this device</span>
+          </label>
+        <% end %>
+
+        <%= form.submit "Sign in", class: "button full-width" %>
+      <% end %>
+
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</section>
+

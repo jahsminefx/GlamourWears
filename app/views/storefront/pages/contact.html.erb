@@ -1,0 +1,19 @@
+﻿<% content_for :title, "Contact Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner grid two">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to Glamour Wears</h1>
+      <p class="section-lede">Ask about product details, pickup, delivery, or styling support.</p>
+    </div>
+
+    <div class="card">
+      <p><strong>Phone:</strong> <%= current_store_setting.phone.presence || "Coming soon" %></p>
+      <p><strong>WhatsApp:</strong> <%= current_store_setting.whatsapp.presence || "Coming soon" %></p>
+      <p><strong>Instagram:</strong> <%= current_store_setting.instagram_link.presence || "Coming soon" %></p>
+      <p><strong>TikTok:</strong> <%= current_store_setting.tiktok_link.presence || "Coming soon" %></p>
+    </div>
+  </div>
+</section>
+

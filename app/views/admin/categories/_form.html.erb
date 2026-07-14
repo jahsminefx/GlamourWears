@@ -1,0 +1,41 @@
+<%= form_with model: [:admin, category], class: "admin-form narrow-admin-form" do |form| %>
+  <% if category.errors.any? %>
+    <div class="form-errors" role="alert">
+      <strong><%= pluralize(category.errors.count, "issue") %> needs your attention</strong>
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section class="admin-form-section">
+    <div class="form-section-head">
+      <p class="eyebrow">Category</p>
+      <h2>Details</h2>
+    </div>
+
+    <div class="form-stack">
+      <div class="field-group">
+        <%= form.label :name, "Category name" %>
+        <%= form.text_field :name, required: true %>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :slug, "Slug" %>
+        <%= form.text_field :slug %>
+      </div>
+
+      <div class="field-group">
+        <%= form.label :description, "Description" %>
+        <%= form.text_area :description %>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-form-actions">
+    <%= link_to "Cancel", admin_categories_path, class: "button ghost" %>
+    <%= form.submit(category.persisted? ? "Save category" : "Create category") %>
+  </div>
+<% end %>

@@ -1,0 +1,26 @@
+﻿<% content_for :title, "Visit Our Store | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner grid two">
+    <div>
+      <p class="eyebrow">Visit Store</p>
+      <h1>Glamour Wears Sent Me</h1>
+      <p class="section-lede">Browse fresh finds in person, collect pickup orders, and ask for styling help.</p>
+      <div class="button-row">
+        <% if current_store_setting.google_maps_link.present? %>
+          <%= link_to "Open Map", current_store_setting.google_maps_link, class: "button", target: "_blank", rel: "noopener" %>
+        <% end %>
+        <%= link_to "Contact", contact_path, class: "button ghost" %>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Store Details</h2>
+      <p><strong>Address:</strong> <%= current_store_setting.address.presence || "Store address coming soon" %></p>
+      <p><strong>Hours:</strong> <%= simple_format(current_store_setting.opening_hours.presence || "Opening hours coming soon") %></p>
+      <p><strong>Phone:</strong> <%= current_store_setting.phone.presence || "Phone coming soon" %></p>
+      <p><%= current_store_setting.pickup_instructions.presence || "Bring your pickup code when collecting an online order." %></p>
+    </div>
+  </div>
+</section>
+

@@ -1,0 +1,6 @@
+gown_lead:
+  name: Gown Lead
+  email: lead@example.com
+  phone: "08033333333"
+  preferred_category: Women's Gowns
+  discount_code: GLAD15-TEST

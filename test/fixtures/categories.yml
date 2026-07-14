@@ -1,0 +1,9 @@
+gowns:
+  name: Women's Gowns
+  slug: womens-gowns
+  description: Curated gowns.
+
+men:
+  name: Men's Clothing
+  slug: mens-clothing
+  description: Men's thrift clothing.

@@ -1,0 +1,15 @@
+﻿default:
+  store_name: Glamour Wears
+  address: Test address
+  phone: "08000000000"
+  whatsapp: "2348000000000"
+  opening_hours: Monday - Saturday
+  google_maps_link: https://maps.example.com
+  instagram_link: https://instagram.example.com
+  tiktok_link: https://tiktok.example.com
+  pickup_instructions: Bring pickup code.
+  delivery_instructions: Delivery after payment.
+  meta_pixel_id:
+  tiktok_pixel_id:
+  google_analytics_id:
+

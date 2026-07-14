@@ -1,0 +1,43 @@
+﻿<% content_for :title, "Checkout | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner grid two">
+    <div>
+      <p class="eyebrow">Checkout</p>
+      <h1>Reserve your finds</h1>
+      <p class="section-lede">Items are reserved for 15 minutes once checkout starts.</p>
+
+      <%= form_with url: checkout_path, class: "form-stack" do |form| %>
+        <%= label_tag :customer_name, "Name" %>
+        <%= text_field_tag :customer_name, current_user&.name, required: true %>
+
+        <%= label_tag :customer_email, "Email" %>
+        <%= email_field_tag :customer_email, current_user&.email, required: true %>
+
+        <%= label_tag :customer_phone, "Phone" %>
+        <%= telephone_field_tag :customer_phone, current_user&.phone, required: true %>
+
+        <%= label_tag :delivery_method, "Delivery method" %>
+        <%= select_tag :delivery_method, options_for_select(Order.delivery_methods.keys.map { |key| [key.humanize, key] }) %>
+
+        <%= label_tag :delivery_address, "Delivery address" %>
+        <span class="field-hint">Required for delivery orders.</span>
+        <%= text_area_tag :delivery_address %>
+
+        <%= form.submit "Continue to Payment" %>
+      <% end %>
+    </div>
+
+    <aside class="card">
+      <p class="eyebrow">Order Summary</p>
+      <% @products.each do |product| %>
+        <div class="price-line">
+          <span><%= product.name %></span>
+          <strong><%= number_to_currency(product.price, unit: "NGN ", precision: 0) %></strong>
+        </div>
+      <% end %>
+      <h2><%= number_to_currency(@products.sum(:price), unit: "NGN ", precision: 0) %></h2>
+    </aside>
+  </div>
+</section>
+

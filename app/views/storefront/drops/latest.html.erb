@@ -1,0 +1,21 @@
+<% content_for :title, "Latest Finds | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Latest Finds</p>
+        <h1>Fresh Glamour Wears Picks</h1>
+      </div>
+      <%= link_to "Browse All", shop_path, class: "button ghost" %>
+    </div>
+
+    <% if @products.any? %>
+      <div class="grid products">
+        <%= render partial: "storefront/products/product_card", collection: @products, as: :product %>
+      </div>
+    <% else %>
+      <p class="section-lede">No items available right now. Check back soon for fresh finds.</p>
+    <% end %>
+  </div>
+</section>

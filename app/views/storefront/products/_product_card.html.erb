@@ -1,0 +1,29 @@
+<article class="product-card">
+  <%= link_to product_path(product) do %>
+    <div class="product-media">
+      <% if product.images.attached? %>
+        <%= image_tag product.images.first, alt: product.name %>
+      <% else %>
+        <span><%= product.category.name %></span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="product-body">
+    <div class="product-meta">
+      <span class="muted"><%= product.category.name %></span>
+      <% if product.only_one_available? %>
+        <span class="badge">Only 1 Available</span>
+      <% elsif product.sold_out? %>
+        <span class="badge sold">Sold Out</span>
+      <% end %>
+    </div>
+
+    <h3><%= link_to product.name, product_path(product) %></h3>
+
+    <div class="price-line">
+      <span class="price"><%= number_to_currency(product.price, unit: "NGN ", precision: 0) %></span>
+      <span class="muted"><%= product.size.presence || "One size" %></span>
+    </div>
+  </div>
+</article>

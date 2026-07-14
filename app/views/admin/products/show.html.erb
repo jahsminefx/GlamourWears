@@ -1,0 +1,15 @@
+﻿<% content_for :title, "#{@product.name} | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <h1><%= @product.name %></h1>
+  <%= link_to "Edit", edit_admin_product_path(@product), class: "button" %>
+</div>
+
+<div class="admin-panel">
+  <p><strong>Category:</strong> <%= @product.category.name %></p>
+  <p><strong>Price:</strong> <%= number_to_currency(@product.price, unit: "NGN ", precision: 0) %></p>
+  <p><strong>Status:</strong> <%= @product.status.humanize %></p>
+  <p><strong>Published:</strong> <%= @product.published? ? "Yes" : "No" %></p>
+  <p><%= @product.description %></p>
+</div>
+

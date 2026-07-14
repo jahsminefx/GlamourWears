@@ -1,0 +1,72 @@
+﻿<% content_for :title, "#{@product.name} | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner grid two">
+    <div class="product-card">
+      <div class="product-media">
+        <% if @product.images.attached? %>
+          <%= image_tag @product.images.first, alt: @product.name %>
+        <% else %>
+          <span><%= @product.category.name %></span>
+        <% end %>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow"><%= @product.category.name %></p>
+      <h1><%= @product.name %></h1>
+      <p class="price"><%= number_to_currency(@product.price, unit: "NGN ", precision: 0) %></p>
+      <p><%= @product.description %></p>
+
+      <div class="grid two">
+        <div class="card">
+          <strong>Size</strong>
+          <p><%= @product.size.presence || "One size" %></p>
+        </div>
+        <div class="card">
+          <strong>Condition</strong>
+          <p><%= @product.condition.presence || "Curated thrift" %></p>
+        </div>
+        <div class="card">
+          <strong>Material</strong>
+          <p><%= @product.material.presence || "See product notes" %></p>
+        </div>
+        <div class="card">
+          <strong>Availability</strong>
+          <p><%= @product.status.humanize %></p>
+        </div>
+      </div>
+
+      <% if @product.measurements.present? %>
+        <div class="card">
+          <strong>Measurements</strong>
+          <p><%= simple_format(@product.measurements) %></p>
+        </div>
+      <% end %>
+
+      <div class="button-row">
+        <% if @product.available_for_sale? %>
+          <%= button_to "Add to Cart", add_to_cart_path(@product), class: "button" %>
+        <% else %>
+          <span class="badge sold">Unavailable</span>
+        <% end %>
+        <% if current_store_setting.whatsapp.present? %>
+          <%= link_to "WhatsApp Support", "https://wa.me/#{current_store_setting.whatsapp.gsub(/\D/, '')}", class: "button secondary", target: "_blank", rel: "noopener" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <h2>Related finds</h2>
+      <%= link_to "Back to Shop", shop_path, class: "button ghost" %>
+    </div>
+    <div class="grid products">
+      <%= render partial: "storefront/products/product_card", collection: @related_products, as: :product %>
+    </div>
+  </div>
+</section>
+

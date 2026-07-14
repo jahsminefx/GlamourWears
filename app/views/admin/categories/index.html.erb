@@ -1,0 +1,25 @@
+﻿<% content_for :title, "Categories | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <h1>Categories</h1>
+  <%= link_to "New Category", new_admin_category_path, class: "button" %>
+</div>
+
+<div class="admin-panel table-wrap">
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Slug</th><th>Products</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr>
+          <td><%= category.name %></td>
+          <td><%= category.slug %></td>
+          <td><%= category.products.count %></td>
+          <td><%= link_to "Edit", edit_admin_category_path(category), class: "button ghost" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

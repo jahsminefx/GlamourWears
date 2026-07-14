@@ -1,0 +1,12 @@
+﻿<% content_for :title, "Edit Drop | Glamour Wears Admin" %>
+
+<div class="admin-page-head">
+  <div>
+    <p class="eyebrow">Drops</p>
+    <h1>Edit drop</h1>
+  </div>
+  <%= link_to "Back to drops", admin_drops_path, class: "button ghost" %>
+</div>
+
+<%= render "form", drop: @drop %>
+

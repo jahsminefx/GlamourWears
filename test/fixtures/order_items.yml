@@ -1,0 +1,6 @@
+pending_item:
+  order: pending
+  product: available_gown
+  product_name: Test Gown
+  product_price: 15000
+  quantity: 1

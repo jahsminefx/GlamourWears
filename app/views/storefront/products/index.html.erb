@@ -1,0 +1,30 @@
+﻿<% content_for :title, "Shop Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Shop</p>
+        <h1>Available thrift finds</h1>
+      </div>
+      <%= link_to "Latest Drop", latest_drop_path, class: "button" %>
+    </div>
+
+    <%= form_with url: shop_path, method: :get, class: "filter-bar" do |form| %>
+      <div class="filter-field">
+        <%= form.label :q, "Search" %>
+        <%= form.search_field :q, value: params[:q] %>
+      </div>
+      <div class="filter-field">
+        <%= form.label :category, "Category" %>
+        <%= form.select :category, options_from_collection_for_select(@categories, :slug, :name, params[:category]), include_blank: "All categories" %>
+      </div>
+      <%= form.submit "Filter", class: "button" %>
+    <% end %>
+
+    <div class="grid products">
+      <%= render partial: "storefront/products/product_card", collection: @products, as: :product %>
+    </div>
+  </div>
+</section>
+

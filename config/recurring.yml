@@ -1,0 +1,12 @@
+# Solid Queue Recurring Schedule
+# https://github.com/rails/solid_queue#recurring-tasks
+
+production:
+  release_expired_reservations:
+    class: ReleaseExpiredReservationsJob
+    schedule: every 5 minutes
+
+development:
+  release_expired_reservations:
+    class: ReleaseExpiredReservationsJob
+    schedule: every 5 minutes

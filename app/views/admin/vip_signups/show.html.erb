@@ -1,0 +1,14 @@
+﻿<% content_for :title, "#{@vip_signup.name} | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <h1><%= @vip_signup.name %></h1>
+  <%= link_to "Back", admin_vip_signups_path, class: "button ghost" %>
+</div>
+
+<div class="admin-panel">
+  <p><strong>Phone:</strong> <%= @vip_signup.phone %></p>
+  <p><strong>Email:</strong> <%= @vip_signup.email.presence || "Not provided" %></p>
+  <p><strong>Preferred category:</strong> <%= @vip_signup.preferred_category %></p>
+  <p><strong>Discount code:</strong> <%= @vip_signup.discount_code %></p>
+</div>
+

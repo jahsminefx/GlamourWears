@@ -1,0 +1,26 @@
+﻿<% content_for :title, "Drops | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <h1>Drops</h1>
+  <%= link_to "New Drop", new_admin_drop_path, class: "button" %>
+</div>
+
+<div class="admin-panel table-wrap">
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Status</th><th>Starts</th><th>Products</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @drops.each do |drop| %>
+        <tr>
+          <td><%= link_to drop.name, admin_drop_path(drop) %></td>
+          <td><%= drop.status.humanize %></td>
+          <td><%= drop.starts_at&.strftime("%b %d, %Y") || "Unscheduled" %></td>
+          <td><%= drop.products.count %></td>
+          <td><%= link_to "Edit", edit_admin_drop_path(drop), class: "button ghost" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

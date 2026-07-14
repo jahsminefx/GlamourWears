@@ -1,0 +1,25 @@
+﻿<% content_for :title, "Glamour Wears Drops" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Drops</p>
+        <h1>Scheduled product releases</h1>
+      </div>
+      <%= link_to "Latest Drop", latest_drop_path, class: "button" %>
+    </div>
+
+    <div class="grid two">
+      <% @drops.each do |drop| %>
+        <article class="card">
+          <p class="eyebrow"><%= drop.status.humanize %></p>
+          <h2><%= link_to drop.name, drop_path(drop) %></h2>
+          <p><%= drop.description %></p>
+          <p class="muted"><%= drop.starts_at&.strftime("%B %d, %Y %I:%M %p") || "Date coming soon" %></p>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>
+

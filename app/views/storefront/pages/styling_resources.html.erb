@@ -1,0 +1,31 @@
+﻿<% content_for :title, "Styling Resources | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <p class="eyebrow">Styling</p>
+    <h1>Headties, fabrics, and care tips</h1>
+    <div class="grid two">
+      <div class="card">
+        <h2>Headtie styling</h2>
+        <p>Pair bold headties with solid gowns, soften patterned pieces with neutral wraps, and ask for WhatsApp support when matching colors.</p>
+      </div>
+      <div class="card">
+        <h2>Unsewn materials</h2>
+        <p>Check texture, width, and fabric care before tailoring. Save product links for quick consultation with your tailor.</p>
+      </div>
+      <div class="card">
+        <h2>Care tips</h2>
+        <p>Wash delicate thrift items gently, air dry when possible, and steam instead of overheating sensitive fabrics.</p>
+      </div>
+      <div class="card">
+        <h2>Shop by category</h2>
+        <div class="button-row">
+          <%= link_to "Gowns", category_path("womens-gowns"), class: "button ghost" %>
+          <%= link_to "Headties", category_path("headties"), class: "button ghost" %>
+          <%= link_to "Materials", category_path("unsewn-materials"), class: "button ghost" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

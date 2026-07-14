@@ -1,0 +1,36 @@
+available_gown:
+  name: Test Gown
+  slug: test-gown
+  description: A test gown.
+  price: 15000
+  category: gowns
+  size: M
+  color: Burgundy
+  material: Crepe
+  condition: Excellent
+  measurements: Bust 36
+  sku: GLAD-TEST1
+  quantity: 1
+  status: 1
+  pickup_available: true
+  delivery_available: true
+  featured: true
+  published: true
+
+sold_gown:
+  name: Sold Gown
+  slug: sold-gown
+  description: A sold test gown.
+  price: 12000
+  category: gowns
+  size: L
+  color: Green
+  material: Satin
+  condition: Good
+  sku: GLAD-TEST2
+  quantity: 0
+  status: 3
+  pickup_available: true
+  delivery_available: true
+  featured: false
+  published: true

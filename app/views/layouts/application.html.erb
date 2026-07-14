@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <% page_title = content_for(:title) || "Glamour Wears" %>
+    <% page_description = content_for(:meta_description) || "Curated thrift fashion, rare finds, and fresh drops from Glamour Wears." %>
+
+    <title><%= page_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= page_description %>">
+    <meta property="og:site_name" content="Glamour Wears">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="<%= page_title %>">
+    <meta name="twitter:description" content="<%= page_description %>">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Glamour Wears">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="<%= content_for?(:body_class) ? yield(:body_class) : "" %>">
+    <%= link_to "Skip to content", "#main-content", class: "skip-link" %>
+
+    <header class="site-header">
+      <input type="checkbox" id="site-menu-toggle" class="drawer-toggle" aria-hidden="true">
+      <label for="site-menu-toggle" class="menu-button site-menu-button" aria-label="Open site menu">
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </label>
+
+      <%= link_to root_path, class: "brand-lockup", aria: { label: "Glamour Wears home" } do %>
+        <span class="brand-mark">GW</span>
+        <span>
+          <strong>Glamour Wears</strong>
+          <small>Curated thrift fashion</small>
+        </span>
+      <% end %>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <%= link_to "Shop", shop_path %>
+        <%= link_to "Gowns", category_path(Category.find_by(name: "Women's Gowns")&.slug || "womens-gowns") %>
+        <%= link_to "Drops", latest_drop_path %>
+        <%= link_to "Visit", visit_store_path %>
+        <%= link_to "Club", glamour_wears_club_path %>
+        <%= link_to cart_path, class: "nav-cart", aria: { label: "Cart with #{cart_count} items" } do %>
+          <span>Cart</span>
+          <strong><%= cart_count %></strong>
+        <% end %>
+        <% if user_signed_in? && current_user.staff_or_higher? %>
+          <%= link_to "Admin", admin_root_path %>
+        <% end %>
+      </nav>
+
+      <nav class="account-nav" aria-label="Account navigation">
+        <% if user_signed_in? %>
+          <span class="account-name"><%= current_user.name.presence || current_user.email %></span>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "link-button" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path, class: "account-link" %>
+        <% end %>
+      </nav>
+
+      <div class="drawer-shell site-drawer-shell">
+        <label for="site-menu-toggle" class="drawer-backdrop" aria-label="Close site menu"></label>
+        <aside class="drawer-panel site-drawer-panel" aria-label="Site menu">
+          <div class="drawer-head">
+            <%= link_to root_path, class: "brand-lockup", aria: { label: "Glamour Wears home" } do %>
+              <span class="brand-mark">GW</span>
+              <span>
+                <strong>Glamour Wears</strong>
+                <small>Curated thrift fashion</small>
+              </span>
+            <% end %>
+            <label for="site-menu-toggle" class="drawer-close" aria-label="Close site menu">Close</label>
+          </div>
+
+          <nav class="drawer-nav" aria-label="Mobile site navigation">
+            <%= link_to "Shop", shop_path %>
+            <%= link_to "Women's Gowns", category_path(Category.find_by(name: "Women's Gowns")&.slug || "womens-gowns") %>
+            <%= link_to "Latest Drop", latest_drop_path %>
+            <%= link_to "Visit Store", visit_store_path %>
+            <%= link_to "Glamour Wears Club", glamour_wears_club_path %>
+            <%= link_to "Shipping & Pickup", shipping_and_pickup_path %>
+            <%= link_to "Returns", returns_policy_path %>
+            <%= link_to "Styling Resources", styling_resources_path %>
+            <%= link_to "Cart (#{cart_count})", cart_path %>
+            <% if user_signed_in? && current_user.staff_or_higher? %>
+              <%= link_to "Admin", admin_root_path %>
+            <% end %>
+          </nav>
+
+          <div class="drawer-account">
+            <% if user_signed_in? %>
+              <span><%= current_user.name.presence || current_user.email %></span>
+              <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "link-button" %>
+            <% else %>
+              <%= link_to "Sign in", new_user_session_path, class: "account-link" %>
+            <% end %>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <% if notice.present? || alert.present? %>
+      <div class="flash-wrap" role="status" aria-live="polite">
+        <% if notice.present? %>
+          <p class="flash notice"><%= notice %></p>
+        <% end %>
+        <% if alert.present? %>
+          <p class="flash alert"><%= alert %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <main id="main-content">
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Glamour Wears</strong>
+        <p>One-of-one finds, clear pickup, and fresh drops for stylish everyday living.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <%= link_to "Shipping & Pickup", shipping_and_pickup_path %>
+        <%= link_to "Returns", returns_policy_path %>
+        <%= link_to "Styling", styling_resources_path %>
+        <%= link_to "Contact", contact_path %>
+        <%= link_to "Links", links_path %>
+      </nav>
+    </footer>
+
+    <% if current_store_setting.whatsapp.present? %>
+      <%= link_to "WhatsApp", "https://wa.me/#{current_store_setting.whatsapp.gsub(/\D/, '')}", class: "whatsapp-float", target: "_blank", rel: "noopener", aria: { label: "Chat with Glamour Wears on WhatsApp" } %>
+    <% end %>
+  </body>
+</html>
+

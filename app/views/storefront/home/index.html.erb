@@ -1,0 +1,111 @@
+﻿<% content_for :title, "Glamour Wears | Curated Thrift Fashion" %>
+
+<section class="hero">
+  <div class="hero-slides" aria-hidden="true">
+    <%= image_tag "hero 4.png", alt: "", class: "hero-slide" %>
+    <%= image_tag "hero 1.png", alt: "", class: "hero-slide" %>
+    <%= image_tag "hero 2.png", alt: "", class: "hero-slide" %>
+    <%= image_tag "hero 3.png", alt: "", class: "hero-slide" %>
+  </div>
+
+  <div class="hero-content">
+    <p class="eyebrow">Curated thrift. Rare finds. Fresh drops.</p>
+    <h1>Discover Rare Thrift Finds at Glamour Wears</h1>
+    <p>Shop curated gowns, men's fashion, headties, and unsewn materials online or in-store. No account required to browse or checkout.</p>
+    <div class="button-row">
+      <%= link_to "Shop Latest Drop", latest_drop_path, class: "button" %>
+      <%= link_to "Browse All Finds", shop_path, class: "button secondary" %>
+    </div>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Shopping benefits">
+  <div>
+    <strong>One-of-one inventory</strong>
+    <span>Availability is clear before you add to cart.</span>
+  </div>
+  <div>
+    <strong>Guest checkout</strong>
+    <span>Buy first, create an account only when it helps.</span>
+  </div>
+  <div>
+    <strong>Pickup or delivery</strong>
+    <span>Choose the fulfillment method that fits your day.</span>
+  </div>
+</section>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Latest Drop</p>
+        <h2><%= @featured_drop&.name || "Fresh Glamour Wears Picks" %></h2>
+      </div>
+      <%= link_to "View Drop", latest_drop_path, class: "button ghost" %>
+    </div>
+
+    <div class="grid products">
+      <%= render partial: "storefront/products/product_card", collection: @latest_products, as: :product %>
+    </div>
+  </div>
+</section>
+
+<section class="page-band feature-band">
+  <div class="page-inner grid two">
+    <div class="feature-panel">
+      <p class="eyebrow">Main Focus</p>
+      <h2>Women's Gowns</h2>
+      <p class="section-lede">Elegant, affordable gowns selected for everyday polish, events, church, work, and weekend style.</p>
+      <%= link_to "Shop Gowns", category_path("womens-gowns"), class: "button" %>
+    </div>
+    <div class="feature-panel signup-panel">
+      <p class="eyebrow">Glamour Wears Club</p>
+      <h2>Get 15% off your first gown</h2>
+      <%= form_with model: @vip_signup, url: glamour_wears_club_path, class: "form-stack" do |form| %>
+        <%= form.label :name %>
+        <%= form.text_field :name, required: true %>
+        <%= form.label :phone %>
+        <%= form.telephone_field :phone, required: true %>
+        <%= form.label :preferred_category %>
+        <%= form.select :preferred_category, VipSignup::PREFERRED_CATEGORIES %>
+        <%= form.submit "Join Club" %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Featured Finds</p>
+        <h2>Curated for the week</h2>
+      </div>
+      <%= link_to "Browse Shop", shop_path, class: "button ghost" %>
+    </div>
+    <div class="grid products">
+      <%= render partial: "storefront/products/product_card", collection: @featured_products.presence || @gowns, as: :product %>
+    </div>
+  </div>
+</section>
+
+<section class="page-band feature-band">
+  <div class="page-inner grid two">
+    <div class="feature-panel">
+      <p class="eyebrow">Visit Store</p>
+      <h2>Glamour Wears Sent Me</h2>
+      <p>Pick up online orders in-store, browse new arrivals, and use your pickup code when collecting an order.</p>
+      <%= link_to "Store Details", visit_store_path, class: "button secondary" %>
+    </div>
+    <div class="feature-panel">
+      <p class="eyebrow">Shop With Confidence</p>
+      <h2>Clear pickup, delivery, and condition notes</h2>
+      <p>Each item includes availability status, condition notes, and clear policy links before checkout.</p>
+      <div class="button-row">
+        <%= link_to "Shipping & Pickup", shipping_and_pickup_path, class: "button ghost" %>
+        <%= link_to "Returns", returns_policy_path, class: "button ghost" %>
+      </div>
+    </div>
+  </div>
+</section>
+

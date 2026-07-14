@@ -1,0 +1,32 @@
+﻿<% content_for :title, "Orders | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <h1>Orders</h1>
+</div>
+
+<%= form_with url: admin_orders_path, method: :get, class: "toolbar" do |form| %>
+  <%= form.select :payment_status, options_for_select(Order.payment_statuses.keys.map { |key| [key.humanize, key] }, params[:payment_status]), include_blank: "All payments" %>
+  <%= form.select :order_status, options_for_select(Order.order_statuses.keys.map { |key| [key.humanize, key] }, params[:order_status]), include_blank: "All statuses" %>
+  <%= form.submit "Filter" %>
+<% end %>
+
+<div class="admin-panel table-wrap">
+  <table>
+    <thead>
+      <tr><th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td><%= order.order_number %></td>
+          <td><%= order.customer_name %></td>
+          <td><%= number_to_currency(order.total_amount, unit: "NGN ", precision: 0) %></td>
+          <td><%= order.payment_status.humanize %></td>
+          <td><%= order.order_status.humanize %></td>
+          <td><%= link_to "Open", admin_order_path(order), class: "button ghost" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

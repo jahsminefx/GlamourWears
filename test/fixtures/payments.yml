@@ -1,0 +1,7 @@
+pending_payment:
+  order: pending
+  gateway: paystack
+  reference: PSK-GT-TEST-001
+  amount: 15000
+  status: pending
+  raw_response: {}

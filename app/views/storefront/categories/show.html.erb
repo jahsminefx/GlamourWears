@@ -1,0 +1,19 @@
+﻿<% content_for :title, "#{@category.name} | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Category</p>
+        <h1><%= @category.name %></h1>
+        <p class="section-lede"><%= @category.description %></p>
+      </div>
+      <%= link_to "All Products", shop_path, class: "button ghost" %>
+    </div>
+
+    <div class="grid products">
+      <%= render partial: "storefront/products/product_card", collection: @products, as: :product %>
+    </div>
+  </div>
+</section>
+

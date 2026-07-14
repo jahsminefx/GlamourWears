@@ -1,0 +1,38 @@
+# SQLite is used for local development/test in this workspace because the
+# Windows PostgreSQL native extension cannot load without PostgreSQL DLLs.
+# Production remains PostgreSQL, matching the deployment plan.
+
+development:
+  adapter: sqlite3
+  database: storage/development.sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+test:
+  adapter: sqlite3
+  database: storage/test.sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+production:
+  primary: &primary_production
+    adapter: postgresql
+    encoding: unicode
+    database: glad_thrift_production
+    username: glad_thrift
+    password: <%= ENV["GLAD_THRIFT_DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("GLAD_THRIFT_DATABASE_HOST", "localhost") %>
+    port: <%= ENV.fetch("GLAD_THRIFT_DATABASE_PORT", 5432) %>
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  cache:
+    <<: *primary_production
+    database: glad_thrift_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_production
+    database: glad_thrift_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_production
+    database: glad_thrift_production_cable
+    migrations_paths: db/cable_migrate

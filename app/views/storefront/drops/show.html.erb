@@ -1,0 +1,44 @@
+﻿<% content_for :title, "#{@drop&.name || "Latest Drop"} | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <% if @drop.present? %>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><%= @drop.status.humanize %></p>
+          <h1><%= @drop.name %></h1>
+          <p class="section-lede"><%= @drop.description %></p>
+        </div>
+        <%= link_to "All Drops", drops_path, class: "button ghost" %>
+      </div>
+
+      <% if @drop.upcoming? %>
+        <div class="card">
+          <h2>Drop opens soon</h2>
+          <p>Starts <%= @drop.starts_at.strftime("%B %d, %Y at %I:%M %p") %>.</p>
+        </div>
+      <% elsif @drop.ended? %>
+        <div class="card">
+          <h2>This drop has ended</h2>
+          <p>Browse available products or join the Glamour Wears Club for the next release.</p>
+        </div>
+      <% else %>
+        <div class="grid products">
+          <%= render partial: "storefront/products/product_card", collection: @products, as: :product %>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Latest Drop</p>
+          <h1>Fresh finds available now</h1>
+        </div>
+        <%= link_to "Shop All", shop_path, class: "button ghost" %>
+      </div>
+      <div class="grid products">
+        <%= render partial: "storefront/products/product_card", collection: @products, as: :product %>
+      </div>
+    <% end %>
+  </div>
+</section>
+

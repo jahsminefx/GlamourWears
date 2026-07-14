@@ -1,0 +1,95 @@
+<%= form_with model: [:admin, drop], class: "admin-form" do |form| %>
+  <% if drop.errors.any? %>
+    <div class="form-errors" role="alert">
+      <strong><%= pluralize(drop.errors.count, "issue") %> needs your attention</strong>
+      <ul>
+        <% drop.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="admin-form-layout">
+    <div class="admin-form-main">
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Drop</p>
+          <h2>Details</h2>
+        </div>
+
+        <div class="admin-field-grid">
+          <div class="field-group">
+            <%= form.label :name, "Drop name" %>
+            <%= form.text_field :name, required: true %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :slug, "Slug" %>
+            <%= form.text_field :slug %>
+          </div>
+
+          <div class="field-group wide">
+            <%= form.label :description, "Description" %>
+            <%= form.text_area :description %>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Products</p>
+          <h2>Items in this drop</h2>
+        </div>
+
+        <div class="admin-product-picks">
+          <%= form.collection_check_boxes :product_ids, Product.latest, :id, :name do |box| %>
+            <label class="admin-check">
+              <%= box.check_box %>
+              <span><strong><%= box.text %></strong></span>
+            </label>
+          <% end %>
+        </div>
+      </section>
+    </div>
+
+    <aside class="admin-form-aside">
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Schedule</p>
+          <h2>Status</h2>
+        </div>
+
+        <div class="form-stack">
+          <div class="field-group">
+            <%= form.label :starts_at, "Starts at" %>
+            <%= form.datetime_field :starts_at %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :ends_at, "Ends at" %>
+            <%= form.datetime_field :ends_at %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :status, "Status" %>
+            <%= form.select :status, Drop.statuses.keys.map { |key| [key.humanize, key] } %>
+          </div>
+
+          <label class="admin-check">
+            <%= form.check_box :featured %>
+            <span>
+              <strong>Featured on homepage</strong>
+              <small>Show this drop in primary storefront placement.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="admin-form-actions">
+    <%= link_to "Cancel", admin_drops_path, class: "button ghost" %>
+    <%= form.submit(drop.persisted? ? "Save drop" : "Create drop") %>
+  </div>
+<% end %>

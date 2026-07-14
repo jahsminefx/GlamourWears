@@ -1,0 +1,44 @@
+﻿<% content_for :title, "Cart | Glamour Wears" %>
+
+<section class="page-band">
+  <div class="page-inner">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Cart</p>
+        <h1>Your selected finds</h1>
+      </div>
+      <%= link_to "Continue Shopping", shop_path, class: "button ghost" %>
+    </div>
+
+    <% if @products.any? %>
+      <div class="grid two">
+        <div class="admin-panel">
+          <% @products.each do |product| %>
+            <div class="price-line">
+              <div>
+                <strong><%= product.name %></strong>
+                <p class="muted"><%= product.category.name %></p>
+              </div>
+              <div>
+                <strong><%= number_to_currency(product.price, unit: "NGN ", precision: 0) %></strong>
+                <%= button_to "Remove", remove_from_cart_path(product), method: :delete, class: "button ghost" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <aside class="card">
+          <p class="eyebrow">Total</p>
+          <h2><%= number_to_currency(@total, unit: "NGN ", precision: 0) %></h2>
+          <%= link_to "Checkout", checkout_path, class: "button" %>
+        </aside>
+      </div>
+    <% else %>
+      <div class="card">
+        <h2>Your cart is empty</h2>
+        <%= link_to "Browse Shop", shop_path, class: "button" %>
+      </div>
+    <% end %>
+  </div>
+</section>
+

@@ -1,0 +1,22 @@
+﻿<% content_for :title, "#{@drop.name} | Glamour Wears Admin" %>
+
+<div class="section-head">
+  <div>
+    <p class="eyebrow"><%= @drop.status.humanize %></p>
+    <h1><%= @drop.name %></h1>
+  </div>
+  <%= link_to "Edit", edit_admin_drop_path(@drop), class: "button" %>
+</div>
+
+<div class="admin-panel">
+  <p><%= @drop.description %></p>
+  <p><strong>Starts:</strong> <%= @drop.starts_at || "Unscheduled" %></p>
+  <p><strong>Ends:</strong> <%= @drop.ends_at || "Open-ended" %></p>
+  <h2>Products</h2>
+  <ul>
+    <% @drop.products.each do |product| %>
+      <li><%= product.name %> - <%= product.status.humanize %></li>
+    <% end %>
+  </ul>
+</div>
+

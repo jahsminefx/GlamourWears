@@ -1,0 +1,159 @@
+<%= form_with model: [:admin, product], class: "admin-form" do |form| %>
+  <% if product.errors.any? %>
+    <div class="form-errors" role="alert">
+      <strong><%= pluralize(product.errors.count, "issue") %> needs your attention</strong>
+      <ul>
+        <% product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="admin-form-layout">
+    <div class="admin-form-main">
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Product</p>
+          <h2>Basics</h2>
+        </div>
+
+        <div class="admin-field-grid">
+          <div class="field-group wide">
+            <%= form.label :name, "Product name" %>
+            <%= form.text_field :name, required: true %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :category_id, "Category" %>
+            <%= form.collection_select :category_id, Category.ordered, :id, :name %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :sku, "SKU" %>
+            <%= form.text_field :sku %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :price, "Price" %>
+            <%= form.number_field :price, step: 0.01, required: true %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :quantity, "Quantity" %>
+            <%= form.number_field :quantity, min: 0 %>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Details</p>
+          <h2>Fit and condition</h2>
+        </div>
+
+        <div class="admin-field-grid">
+          <div class="field-group">
+            <%= form.label :size, "Size" %>
+            <%= form.text_field :size %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :color, "Color" %>
+            <%= form.text_field :color %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :material, "Material" %>
+            <%= form.text_field :material %>
+          </div>
+
+          <div class="field-group">
+            <%= form.label :condition, "Condition" %>
+            <%= form.text_field :condition %>
+          </div>
+
+          <div class="field-group wide">
+            <%= form.label :description, "Description" %>
+            <%= form.text_area :description %>
+          </div>
+
+          <div class="field-group wide">
+            <%= form.label :measurements, "Measurements" %>
+            <%= form.text_area :measurements %>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="admin-form-aside">
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Status</p>
+          <h2>Availability</h2>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :status, "Product status" %>
+          <%= form.select :status, Product.statuses.keys.map { |key| [key.humanize, key] } %>
+        </div>
+
+        <div class="admin-toggle-list">
+          <label class="admin-check">
+            <%= form.check_box :published %>
+            <span>
+              <strong>Published</strong>
+              <small>Visible on the storefront.</small>
+            </span>
+          </label>
+
+          <label class="admin-check">
+            <%= form.check_box :featured %>
+            <span>
+              <strong>Featured</strong>
+              <small>Eligible for homepage placement.</small>
+            </span>
+          </label>
+
+          <label class="admin-check">
+            <%= form.check_box :pickup_available %>
+            <span>
+              <strong>Pickup available</strong>
+              <small>Customers can collect in-store.</small>
+            </span>
+          </label>
+
+          <label class="admin-check">
+            <%= form.check_box :delivery_available %>
+            <span>
+              <strong>Delivery available</strong>
+              <small>Customers can request delivery.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="admin-form-section">
+        <div class="form-section-head">
+          <p class="eyebrow">Media</p>
+          <h2>Photos and video</h2>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :images, "Product photos" %>
+          <%= form.file_field :images, multiple: true %>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :video, "Product video" %>
+          <%= form.file_field :video %>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="admin-form-actions">
+    <%= link_to "Cancel", admin_products_path, class: "button ghost" %>
+    <%= form.submit(product.persisted? ? "Save product" : "Create product") %>
+  </div>
+<% end %>

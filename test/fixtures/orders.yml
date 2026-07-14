@@ -1,0 +1,23 @@
+pending:
+  user: customer
+  order_number: GT-TEST-001
+  customer_name: Test Customer
+  customer_email: customer@example.com
+  customer_phone: "08011111111"
+  total_amount: 15000
+  delivery_method: 0
+  pickup_code: GLAD-1001
+  payment_status: 0
+  order_status: 0
+
+paid:
+  user: customer
+  order_number: GT-TEST-002
+  customer_name: Test Customer
+  customer_email: customer@example.com
+  customer_phone: "08011111111"
+  total_amount: 12000
+  delivery_method: 1
+  delivery_address: Test address
+  payment_status: 1
+  order_status: 1

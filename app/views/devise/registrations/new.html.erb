@@ -1,0 +1,82 @@
+﻿<% content_for :title, "Create account | Glamour Wears" %>
+<% content_for :body_class, "auth-page" %>
+
+<section class="auth-shell">
+  <aside class="auth-aside">
+    <%= link_to root_path, class: "brand-lockup auth-brand", aria: { label: "Glamour Wears home" } do %>
+      <span class="brand-mark">GW</span>
+      <span>
+        <strong>Glamour Wears</strong>
+        <small>Curated thrift fashion</small>
+      </span>
+    <% end %>
+
+    <p class="eyebrow">Optional account</p>
+    <h1>Create an account when it helps.</h1>
+    <p>An account makes repeat orders faster, but it is not required to explore drops or place a first order.</p>
+
+    <div class="auth-proof-grid" aria-label="Account benefits">
+      <div>
+        <strong>Faster returns</strong>
+        <span>Keep your contact details ready for future orders.</span>
+      </div>
+      <div>
+        <strong>Clear history</strong>
+        <span>Connect purchases to your profile when you sign in.</span>
+      </div>
+      <div>
+        <strong>No pressure</strong>
+        <span>You can still shop and checkout as a guest.</span>
+      </div>
+    </div>
+
+    <%= link_to "Browse the shop first", shop_path, class: "button secondary" %>
+  </aside>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <p class="eyebrow">New account</p>
+        <h2>Set up your profile</h2>
+        <p>Use a reachable email and phone number so order updates do not get lost.</p>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "form-stack auth-form" }) do |form| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="field-group">
+          <%= form.label :name, "Full name" %>
+          <%= form.text_field :name, autocomplete: "name", required: true %>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :phone, "Phone number" %>
+          <%= form.telephone_field :phone, autocomplete: "tel", required: true %>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :email, "Email address" %>
+          <%= form.email_field :email, autocomplete: "email", required: true %>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :password, "Password" %>
+          <% if @minimum_password_length %>
+            <span class="field-hint"><%= @minimum_password_length %> characters minimum.</span>
+          <% end %>
+          <%= form.password_field :password, autocomplete: "new-password", required: true %>
+        </div>
+
+        <div class="field-group">
+          <%= form.label :password_confirmation, "Confirm password" %>
+          <%= form.password_field :password_confirmation, autocomplete: "new-password", required: true %>
+        </div>
+
+        <%= form.submit "Create account", class: "button full-width" %>
+      <% end %>
+
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</section>
+

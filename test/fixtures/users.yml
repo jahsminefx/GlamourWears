@@ -1,0 +1,13 @@
+customer:
+  email: customer@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  name: Test Customer
+  phone: "08011111111"
+  role: 0
+
+admin:
+  email: admin@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  name: Test Admin
+  phone: "08022222222"
+  role: 3
